@@ -1,0 +1,317 @@
+/* ======== CONTENT PAGE STYLES (Specific to content.html) ======== */
+
+/* 1. Tab Navigation */
+.content-tabs {
+    padding: 0;
+    width: 100%;
+    flex-basis: 100%;
+}
+
+.content-tabs ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #eee;
+}
+
+.content-tabs li a {
+    display: block;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+.content-tabs li a.active,
+.content-tabs li a:hover {
+    color: var(--color-text-dark);
+    border-bottom-color: var(--color-bg-sidebar); /* Black border */
+}
+
+/* 2. Tab Content Panels */
+.tab-content {
+    display: none; /* Hide all tab panels by default */
+    width: 100%;
+    flex-basis: 100%;
+}
+.tab-content.active {
+    display: flex; /* This is the two-column layout */
+    flex-wrap: wrap; /* Allows stacking on small screens */
+    gap: 1.5rem;
+    align-items: flex-start; /* Aligns tops of cards */
+}
+
+/* 3. Content Form (Shared Styles) */
+.content-form-card {
+    flex: 1 1 340px; /* Grow, Shrink, Basis (min-width) */
+}
+
+/* Form styles for both Announcement and Services */
+.content-form h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.content-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.content-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.content-form input[type="text"],
+.content-form textarea,
+.content-form select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: var(--color-bg-card-alt); /* Light gray background */
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.content-form input[type="text"]:focus,
+.content-form textarea:focus,
+.content-form select:focus {
+    outline: none;
+    border-color: var(--color-bg-sidebar);
+    box-shadow: 0 0 0 3px rgba(14, 14, 14, 0.1);
+}
+
+.content-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.content-form select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem; /* Make space for arrow */
+}
+
+
+.content-form .file-input {
+    font-size: 0.9rem;
+}
+
+.btn-add-service {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #0e0e0e; /* Black button */
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 1rem;
+    width: 100%; /* Make button full width of form */
+}
+
+.btn-add-service:hover {
+    background-color: #333;
+}
+
+
+/* 4. Content Table (Shared Styles) */
+.content-table-card {
+    flex: 2 1 60%; /* Grow, Shrink, Basis */
+    padding: 0; /* Remove card padding to let table fit */
+    overflow: hidden; /* To keep border radius */
+}
+
+.content-table-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0; /* Remove margin */
+    padding: 1.5rem 1.5rem 1rem 1.5rem; /* Add padding */
+}
+
+.table-body-wrapper {
+    overflow-x: auto; /* Allow table to scroll on small screens */
+}
+
+.content-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.content-table th,
+.content-table td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.content-table tr:last-child td {
+    border-bottom: none;
+}
+
+.content-table th {
+    background-color: var(--color-bg-card-alt);
+    font-weight: 600;
+    color: var(--color-text-dark); /* Changed from muted */
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* Specific column widths for SERVICES table */
+#services-content .content-table th:nth-child(2),
+#services-content .content-table td:nth-child(2) {
+    white-space: normal; /* Allow description to wrap */
+    min-width: 250px;
+}
+
+/* Specific column widths for ANNOUNCEMENT table */
+#announcement-content .content-table th:nth-child(3),
+#announcement-content .content-table td:nth-child(3) {
+    white-space: normal; /* Allow description to wrap */
+    min-width: 250px;
+}
+
+/* Specific column widths for REVIEWS table */
+#reviews-content .content-table th:nth-child(3),
+#reviews-content .content-table td:nth-child(3) {
+    white-space: normal; /* Allow description to wrap */
+    min-width: 250px;
+}
+
+
+.content-table th:last-child,
+.content-table td:last-child {
+    width: 160px; /* Fixed width for action buttons */
+}
+
+.table-file-input {
+    font-size: 0.8rem;
+    max-width: 180px;
+}
+
+/* Table Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-edit,
+.btn-delete {
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+.btn-edit {
+    background-color: var(--color-increase); /* Green */
+}
+
+.btn-delete {
+    background-color: var(--color-decrease); /* Red */
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+/* 5. NEW STYLES for Reviews Tab (image_3557c0.png) */
+
+/* Override layout for single-panel Reviews tab */
+#reviews-content.tab-content.active {
+    display: block; /* Revert to simple block display */
+}
+
+/* Make the single card in Reviews tab take full width */
+.content-table-card.full-width {
+    flex-basis: 100%;
+}
+
+/* Style the Reviews table header */
+.reviews-table thead {
+    background-color: #0e0e0e; /* Black background */
+    color: var(--color-text-light);
+}
+.reviews-table th {
+    background-color: #0e0e0e;
+    color: #f0f0f0;
+    font-weight: 600;
+    text-align: center; /* Center-align header text */
+}
+
+/* Style the Reviews table body cells */
+.reviews-table td {
+    text-align: center; /* Center-align all body text */
+    color: var(--color-text-dark);
+    padding: 0.75rem 1rem; /* A little less padding */
+}
+
+/* Style for star ratings */
+.rating-stars {
+    color: #fdd835; /* Yellow star color */
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+.rating-stars .far {
+    color: #ccc; /* Empty star color */
+}
+
+/* Style for review text cell */
+.review-text-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-style: italic;
+    color: #555;
+}
+.review-text-cell i {
+    font-size: 1.2rem;
+    color: #888;
+}
+
+/* Adjust action buttons for reviews tab */
+#reviews-content .action-buttons {
+    justify-content: center; /* Center the single delete button */
+}
+
+#reviews-content .btn-delete {
+    padding: 0.6rem 1.2rem; /* Make delete button a bit larger */
+}
+
+/* Specific column widths for REVIEWS table */
+.reviews-table th:nth-child(1), .reviews-table td:nth-child(1) { width: 8%; } /* ID */
+.reviews-table th:nth-child(2), .reviews-table td:nth-child(2) { width: 15%; } /* Username */
+.reviews-table th:nth-child(3), .reviews-table td:nth-child(3) { width: 15%; } /* Rating */
+.reviews-table th:nth-child(4), .reviews-table td:nth-child(4) { width: 20%; } /* Review */
+.reviews-table th:nth-child(5), .reviews-table td:nth-child(5) { width: 30%; } /* Email */
+.reviews-table th:nth-child(6), .reviews-table td:nth-child(6) { width: 12%; } /* Status */

@@ -1,0 +1,250 @@
+/* ======== SUPER ADMIN PAGE STYLES (Specific to super_admin.html) ======== */
+
+.full-width-table-card {
+    padding: 0;
+    flex-basis: 100%;
+    overflow: hidden;
+}
+
+/* NEW: Table Controls */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem 1rem; 
+    flex-shrink: 0;
+    background-color: var(--color-bg-card);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg-card-alt); 
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    width: 350px;
+}
+
+.search-box i {
+    color: var(--color-text-muted);
+    margin-right: 0.75rem;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    width: 100%;
+    color: var(--color-text-dark);
+}
+.search-box input:focus {
+    outline: none;
+}
+
+.btn-add-new {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #0e0e0e; 
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+.btn-add-new:hover {
+    background-color: #333;
+}
+
+
+/* Table Styles */
+.table-body-wrapper {
+    overflow-x: auto;
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.users-table th,
+.users-table td {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.users-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Table Header */
+.users-table thead {
+    background-color: #0e0e0e;
+    color: var(--color-text-light);
+}
+
+.users-table th {
+    background-color: #0e0e0e;
+    color: #f0f0f0;
+    font-weight: 600;
+}
+
+/* Table Body */
+.users-table td {
+    color: var(--color-text-dark);
+}
+
+/* Column Widths */
+.users-table th:nth-child(1), .users-table td:nth-child(1) { width: 8%; }  /* ID */
+.users-table th:nth-child(2), .users-table td:nth-child(2) { width: 22%; } /* Username */
+.users-table th:nth-child(3), .users-table td:nth-child(3) { width: 40%; } /* Email */
+.users-table th:nth-child(4), .users-table td:nth-child(4) { width: 15%; } /* Role */
+.users-table th:nth-child(5), .users-table td:nth-child(5) { width: 15%; } /* Action */
+
+/* Action Buttons */
+.action-cell {
+    text-align: center;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-edit, .btn-delete {
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1.2rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    flex-grow: 1; /* Make buttons fill cell */
+}
+
+.btn-edit {
+    background-color: var(--color-increase); /* Green */
+}
+.btn-delete {
+    background-color: var(--color-decrease); /* Red */
+}
+
+.btn-edit:hover, .btn-delete:hover {
+    opacity: 0.8;
+}
+
+/* NEW: Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-container {
+    background: var(--color-bg-card);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .modal-container {
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.modal-close-btn {
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: #888;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-body .form-group {
+    margin-bottom: 1rem;
+}
+
+.modal-body label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.modal-body input[type="text"],
+.modal-body input[type="email"],
+.modal-body input[type="password"],
+.modal-body select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: var(--color-bg-card-alt);
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+}
+.modal-body input:focus, .modal-body select:focus {
+    outline: none;
+    border-color: var(--color-bg-sidebar);
+}
+
+.btn-save-changes {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 1rem;
+    background: var(--color-increase);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-save-changes:hover {
+    opacity: 0.8;
+}

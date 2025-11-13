@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanto Kartell - Content Management</title>
+    
+    <link rel="stylesheet" href="admin_style.css">
+    <link rel="stylesheet" href="content_style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-top-group">
+            <div class="sidebar-logo">
+                <img src="kanto.png" alt="Kanto Kartell Logo" class="logo-image">
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="admin.html"><i class="fas fa-th-large"></i></a> 
+                    </li>
+                    <li>
+                        <a href="appointments.html"><i class="fas fa-calendar-alt"></i></a> 
+                    </li>
+                    <li class="active">
+                        <a href="content.html"><i class="fas fa-image"></i></a> 
+                    </li>
+                    <li>
+                        <a href="#"><i class="fas fa-users"></i></a> 
+                    </li>
+                    <li>
+                        <a href="#"><i class="fas fa-user-cog"></i></a> 
+                    </li>
+                    <li>
+                        <a href="#"><i class="fas fa-book"></i></a> 
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="sidebar-logout">
+            <a href="#"><i class="fas fa-sign-out-alt"></i></a> 
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <header class="main-header" style="
+            background: #ffffff; 
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align: center;
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        ">
+            <div class="header-left">
+                <i class="fas fa-image"></i>
+                <i class="fas fa-play"></i>
+                <h1>Content</h1>
+            </div>
+            <div class="header-right">
+                <i class="fas fa-info-circle"></i> 
+            </div>
+        </header>
+
+        <div class="cards-container content-page">
+            
+            <div class="card content-tabs">
+                <ul>
+                    <li><a href="#" data-tab="announcement">Announcement</a></li>
+                    <li><a href="#" data-tab="services" class="active">Services</a></li>
+                    <li><a href="#" data-tab="reviews">Reviews</a></li>
+                </ul>
+            </div>
+
+            <div id="announcement-content" class="tab-content">
+                <div class="card content-form-card">
+                    <h3>Add New Announcement</h3>
+                    <form class="content-form">
+                        <div class="form-group">
+                            <label for="announce-title">Announcement Title</label>
+                            <input type="text" id="announce-title" name="announce-title">
+                        </div>
+                        <div class="form-group">
+                            <label for="announce-type">Content Type Announcement</label>
+                            <select id="announce-type" name="announce-type">
+                                <option value="promo">Promo</option>
+                                <option value="holiday">Holiday Schedule</option>
+                                <option value="general">General</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="announce-content">Content</label>
+                            <textarea id="announce-content" name="announce-content" rows="6"></textarea>
+                        </div>
+                        <button type="submit" class="btn-add-service">
+                            <i class="fas fa-plus"></i> Add Announcement
+                        </button>
+                    </form>
+                </div>
+                <div class="card content-table-card">
+                    <h3>Manage Announcements</h3>
+                    <div class="table-body-wrapper">
+                        <table class="content-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Content</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Christmas Schedule</td>
+                                    <td>Holiday Schedule</td>
+                                    <td>December 24 - Open 7am to 7pm...</td>
+                                    <td class="action-buttons">
+                                        <button class="btn-edit">Edit</button>
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Summer Promo</td>
+                                    <td>Promo</td>
+                                    <td>Get a free drink with any haircut...</td>
+                                    <td class="action-buttons">
+                                        <button class="btn-edit">Edit</button>
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="services-content" class="tab-content active">
+                <div class="card content-form-card">
+                    <h3>Add New Service</h3>
+                    <form class="content-form">
+                        <div class="form-group">
+                            <label for="service-type">Service Type</label>
+                            <input type="text" id="service-type" name="service-type">
+                        </div>
+                        <div class="form-group">
+                            <label for="service-desc">Description</label>
+                            <textarea id="service-desc" name="service-desc" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="service-img">Image</label>
+                            <input type="file" id="service-img" name="service-img" class="file-input">
+                        </div>
+                        <button type="submit" class="btn-add-service">
+                            <i class="fas fa-plus"></i> Add Service
+                        </button>
+                    </form>
+                </div>
+                <div class="card content-table-card">
+                    <h3>Manage Services</h3>
+                    <div class="table-body-wrapper">
+                        <table class="content-table">
+                            <thead>
+                                <tr>
+                                    <th>Service Type</th>
+                                    <th>Description</th>
+                                    <th>Image</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Buzz Cut</td>
+                                    <td>A clean, low-maintenance...</td>
+                                    <td><input type="file" class="table-file-input"></td>
+                                    <td class="action-buttons">
+                                        <button class="btn-edit">Edit</button>
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Warrior Cut</td>
+                                    <td>A bold and edgy haircut...</td>
+                                    <td><input type="file" class="table-file-input"></td>
+                                    <td class="action-buttons">
+                                        <button class="btn-edit">Edit</button>
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Fringe</td>
+                                    <td>A stylish look with longer...</td>
+                                    <td><input type="file" class="table-file-input"></td>
+                                    <td class="action-buttons">
+                                        <button class="btn-edit">Edit</button>
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reviews-content" class="tab-content">
+                <div class="card content-table-card full-width">
+                    <div class="table-body-wrapper">
+                        <table class="content-table reviews-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Username</th>
+                                    <th>Rating</th>
+                                    <th>Review</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>0004</td>
+                                    <td>JohnFelix</td>
+                                    <td class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </td>
+                                    <td class="review-text-cell">
+                                        <i class="fas fa-pen-square"></i>
+                                        <span>good bro...</span>
+                                    </td>
+                                    <td>johnfelix.dizon123@gmail.com</td>
+                                    <td class="action-buttons">
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>0005</td>
+                                    <td>Shemel</td>
+                                    <td class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </td>
+                                    <td class="review-text-cell">
+                                        <i class="fas fa-pen-square"></i>
+                                        <span>good bro...</span>
+                                    </td>
+                                    <td>shemel.manansala@gmail.com</td>
+                                    <td class="action-buttons">
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>0011</td>
+                                    <td>Christian</td>
+                                    <td class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </td>
+                                    <td class="review-text-cell">
+                                        <i class="fas fa-pen-square"></i>
+                                        <span>good bro...</span>
+                                    </td>
+                                    <td>christian.rivera@gmail.com</td>
+                                    <td class="action-buttons">
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>0015</td>
+                                    <td>John</td>
+                                    <td class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </td>
+                                    <td class="review-text-cell">
+                                        <i class="fas fa-pen-square"></i>
+                                        <span>good bro...</span>
+                                    </td>
+                                    <td>john.rivera@gmail.com</td>
+                                    <td class="action-buttons">
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>0029</td>
+                                    <td>Jeremiah</td>
+                                    <td class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </td>
+                                    <td class="review-text-cell">
+                                        <i class="fas fa-pen-square"></i>
+                                        <span>good bro...</span>
+                                    </td>
+                                    <td>jeremiah.valencia123@gmail.com</td>
+                                    <td class="action-buttons">
+                                        <button class="btn-delete">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                 <tr>
+                                    <td>&nbsp;</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.content-tabs a');
+            const panels = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the target tab ID
+                    const targetId = this.getAttribute('data-tab');
+                    const targetPanel = document.getElementById(targetId + '-content');
+
+                    // Remove 'active' from all tabs and panels
+                    tabs.forEach(t => t.classList.remove('active'));
+                    panels.forEach(p => p.classList.remove('active'));
+
+                    // Add 'active' to the clicked tab and target panel
+                    this.classList.add('active');
+                    if (targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

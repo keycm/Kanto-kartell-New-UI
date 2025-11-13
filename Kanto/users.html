@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanto Kartell - User Management</title>
+    
+    <link rel="stylesheet" href="admin_style.css">
+    <link rel="stylesheet" href="users_style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-top-group">
+            <div class="sidebar-logo">
+                <img src="kanto.png" alt="Kanto Kartell Logo" class="logo-image">
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="admin.html"><i class="fas fa-th-large"></i></a> 
+                    </li>
+                    <li>
+                        <a href="appointments.html"><i class="fas fa-calendar-alt"></i></a> 
+                    </li>
+                    <li>
+                        <a href="content.html"><i class="fas fa-image"></i></a> 
+                    </li>
+                    <li class="active">
+                        <a href="users.html"><i class="fas fa-users"></i></a> 
+                    </li>
+                    <li>
+                        <a href="super_admin.html"><i class="fas fa-user-cog"></i></a> 
+                    </li>
+                    <li>
+                        <a href="#"><i class="fas fa-book"></i></a> 
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="sidebar-logout">
+            <a href="#"><i class="fas fa-sign-out-alt"></i></a> 
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <header class="main-header" style="
+            background: #ffffff; 
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        ">
+            <div class="header-left">
+                <i class="fas fa-users"></i>
+                <i class="fas fa-play"></i>
+                <h1>Admin Panel</h1>
+            </div>
+            <div class="header-right">
+                <i class="fas fa-info-circle"></i> 
+            </div>
+        </header>
+
+        <div class="cards-container users-page">
+            
+            <div class="card full-width-table-card">
+                
+                <div class="table-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="userSearch" placeholder="Search by username or email...">
+                    </div>
+                </div>
+
+                <div class="table-body-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0004</td>
+                                <td>JohnFelix</td>
+                                <td>johnfelix.dizon123@gmail.com</td>
+                                <td>User</td>
+                                <td class="action-cell">
+                                    <button class="btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Trash</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>0029</td>
+                                <td>Jeremiah</td>
+                                <td>jeremiah.valencia123@gmail.com</td>
+                                <td>User</td>
+                                <td class="action-cell">
+                                    <button class="btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Trash</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>0005</td>
+                                <td>Shemel</td>
+                                <td>shemel.manansala@gmail.com</td>
+                                <td>User</td>
+                                <td class="action-cell">
+                                    <button class="btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Trash</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>0011</td>
+                                <td>Christian</td>
+                                <td>christian.rivera@gmail.com</td>
+                                <td>User</td>
+                                <td class="action-cell">
+                                    <button class="btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Trash</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>0015</td>
+                                <td>John</td>
+                                <td>john.rivera@gmail.com</td>
+                                <td>User</td>
+                                <td class="action-cell">
+                                    <button class="btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Trash</button>
+                                </td>
+                            </tr>
+                             <tr>
+                                <td>0001</td>
+                                <td>Kartell</td>
+                                <td>kartell@gmail.com</td>
+                                <td>Super Admin</td>
+                                <td class="action-cell">
+                                    <button class="btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                                    <button class="btn-delete"><i class="fas fa-trash"></i> Trash</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="roleModal">
+        <div class="modal-container role-modal">
+            <div class="modal-header">
+                <h3>Change Role and Permission</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="role-modal-top">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="roleUsername" readonly>
+                    </div>
+                    <button class="btn-delete-modal">Delete</button>
+                </div>
+                
+                <div class="permission-group">
+                    <div class="permission-header">
+                        <h4>User</h4>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="role-user" class="toggle-input">
+                            <label for="role-user" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Can view and edit their own profile.</li>
+                        <li>Can make reservations and manage their own bookings.</li>
+                    </ul>
+                </div>
+                
+                <div class="permission-group">
+                    <div class="permission-header">
+                        <h4>Admin</h4>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="role-admin" class="toggle-input">
+                            <label for="role-admin" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Can view and edit all reservations.</li>
+                        <li>Can manage services and uploads.</li>
+                        <li>Can block users.</li>
+                    </ul>
+                </div>
+
+                <div class="permission-group">
+                    <div class="permission-header">
+                        <h4>Super Admin</h4>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="role-superadmin" class="toggle-input">
+                            <label for="role-superadmin" class="toggle-label"></label>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>Can manage system settings, user roles, and permissions.</li>
+                        <li>Can create, edit, block or delete Admin and User accounts.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteConfirmModal">
+        <div class="modal-container confirm-modal">
+            <div class="modal-header">
+                <h3>Confirm Deletion</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteModalMessage">Are you sure you want to delete this user?</p>
+                <div class="modal-actions">
+                    <button class="btn-cancel" id="cancelDeleteBtn">Cancel</button>
+                    <button class="btn-confirm btn-delete" id="confirmDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modals
+            const roleModal = document.getElementById('roleModal');
+            const deleteModal = document.getElementById('deleteConfirmModal');
+
+            // Modal Close Buttons
+            const modalCloseBtns = document.querySelectorAll('.modal-close-btn');
+            const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+
+            // Triggers
+            const editBtns = document.querySelectorAll('.btn-edit');
+            const trashBtns = document.querySelectorAll('.btn-delete');
+            const modalDeleteBtn = document.querySelector('.btn-delete-modal');
+
+            // Other Elements
+            const searchInput = document.getElementById('userSearch');
+            const tableRows = document.querySelectorAll('.users-table tbody tr');
+            let activeUsername = ''; // Store username for deletion
+
+            // --- Open Modals ---
+            
+            // Open Role Modal on "Edit" click
+            editBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const row = e.target.closest('tr');
+                    const username = row.cells[1].textContent;
+                    roleModal.querySelector('#roleUsername').value = username;
+                    // In a real app, you'd also check the user's current roles and set the toggles
+                    roleModal.classList.add('show');
+                });
+            });
+
+            // Open Delete Modal on "Trash" click
+            trashBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const row = e.target.closest('tr');
+                    activeUsername = row.cells[1].textContent;
+                    deleteModal.querySelector('#deleteModalMessage').textContent = `Are you sure you want to delete ${activeUsername}? This action cannot be undone.`;
+                    deleteModal.classList.add('show');
+                });
+            });
+
+            // Open Delete Modal from inside Role Modal
+            modalDeleteBtn.addEventListener('click', () => {
+                activeUsername = roleModal.querySelector('#roleUsername').value;
+                roleModal.classList.remove('show'); // Close role modal
+                deleteModal.querySelector('#deleteModalMessage').textContent = `Are you sure you want to delete ${activeUsername}? This action cannot be undone.`;
+                deleteModal.classList.add('show'); // Open delete modal
+            });
+
+            // --- Close Modals ---
+            function closeModal() {
+                roleModal.classList.remove('show');
+                deleteModal.classList.remove('show');
+            }
+
+            modalCloseBtns.forEach(btn => btn.addEventListener('click', closeModal));
+            cancelDeleteBtn.addEventListener('click', closeModal);
+
+            // Close by clicking overlay
+            [roleModal, deleteModal].forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+            });
+
+            // --- Search/Filter Logic ---
+            searchInput.addEventListener('keyup', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+
+                tableRows.forEach(row => {
+                    const username = row.cells[1].textContent.toLowerCase();
+                    const email = row.cells[2].textContent.toLowerCase();
+                    
+                    if (username.includes(searchTerm) || email.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
